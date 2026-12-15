@@ -1,36 +1,37 @@
 ﻿
-string text = "Код 2026";
 
-Console.WriteLine(text.Length);
-Console.WriteLine(text[0]);
-Console.WriteLine(text[text.Length - 1]);
+Console.Write("Введите строку: ");
+string text = Console.ReadLine() ?? "";
 
-Console.WriteLine(CountCharacter("мама", 'м'));
-Console.WriteLine(CountCharacter("Код 2026", ' '));
-Console.WriteLine(CountCharacter("", 'а'));
-Console.WriteLine(CountDigits("Код 2026!"));
-Console.WriteLine(CountLetters("Код 2026!"));
-Console.WriteLine(FindCharacterIndex("banana", 'a'));
-Console.WriteLine(FindCharacterIndex("banana", 'b'));
-Console.WriteLine(FindCharacterIndex("banana", 'z'));
-Console.WriteLine(FindCharacterIndex("", 'a'));
+Console.WriteLine();
+Console.WriteLine(">>> Анализ строки <<<");
+Console.WriteLine();
 
-string sample = "  Привет, C#!  ";
+Console.WriteLine($"Исходная строка: [{text}]");
+Console.WriteLine($"Длина: {text.Length}");
+Console.WriteLine($"Букв: {CountLetters(text)}");
+Console.WriteLine($"Цифр: {CountDigits(text)}");
+Console.WriteLine($"Пробелов: {CountCharacter(text, ' ')}");
+Console.WriteLine($"Слов: {CountWords(text)}");
 
-string trimmed = sample.Trim();
-string upper = sample.ToUpper();
-string lower = sample.ToLower();
-string replaced = sample.Replace(' ', '_');
+Console.WriteLine($"Без пробелов по краям: [{text.Trim()}]");
+Console.WriteLine($"Верхний регистр: [{text.ToUpper()}]");
+Console.WriteLine($"Замена пробелов: [{text.Replace(' ', '_')}]");
 
-Console.WriteLine($"Исходная: [{sample}]");
-Console.WriteLine($"Без пробелов по краям: [{trimmed}]");
-Console.WriteLine($"Верхний регистр: [{upper}]");
-Console.WriteLine($"Нижний регистр: [{lower}]");
-Console.WriteLine($"Замена пробелов: [{replaced}]");
-Console.WriteLine(CountWords("Я изучаю C#"));
-Console.WriteLine(CountWords("  кот  дом  "));
-Console.WriteLine(CountWords(""));
-Console.WriteLine(CountWords("   "));
+Console.WriteLine();
+Console.Write("Введите один символ для поиска: ");
+char target = Convert.ToChar(Console.ReadLine());
+
+int index = FindCharacterIndex(text, target);
+
+if (index == -1)
+{
+    Console.WriteLine("Символ не найден");
+}
+else
+{
+    Console.WriteLine($"Первый индекс: {index}");
+}
 
 int CountCharacter(string text, char target)
 {
