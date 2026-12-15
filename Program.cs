@@ -15,6 +15,19 @@ Console.WriteLine(FindCharacterIndex("banana", 'b'));
 Console.WriteLine(FindCharacterIndex("banana", 'z'));
 Console.WriteLine(FindCharacterIndex("", 'a'));
 
+string sample = "  Привет, C#!  ";
+
+string trimmed = sample.Trim();
+string upper = sample.ToUpper();
+string lower = sample.ToLower();
+string replaced = sample.Replace(' ', '_');
+
+Console.WriteLine($"Исходная: [{sample}]");
+Console.WriteLine($"Без пробелов по краям: [{trimmed}]");
+Console.WriteLine($"Верхний регистр: [{upper}]");
+Console.WriteLine($"Нижний регистр: [{lower}]");
+Console.WriteLine($"Замена пробелов: [{replaced}]");
+
 int CountCharacter(string text, char target)
 {
     int count = 0;
