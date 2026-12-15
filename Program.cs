@@ -10,6 +10,10 @@ Console.WriteLine(CountCharacter("Код 2026", ' '));
 Console.WriteLine(CountCharacter("", 'а'));
 Console.WriteLine(CountDigits("Код 2026!"));
 Console.WriteLine(CountLetters("Код 2026!"));
+Console.WriteLine(FindCharacterIndex("banana", 'a'));
+Console.WriteLine(FindCharacterIndex("banana", 'b'));
+Console.WriteLine(FindCharacterIndex("banana", 'z'));
+Console.WriteLine(FindCharacterIndex("", 'a'));
 
 int CountCharacter(string text, char target)
 {
@@ -54,4 +58,17 @@ int CountLetters(string text)
     }
 
     return count;
+}
+
+int FindCharacterIndex(string text, char target)
+{
+    for (int i = 0; i < text.Length; i++)
+    {
+        if (text[i] == target)
+        {
+            return i;
+        }
+    }
+
+    return -1;
 }
