@@ -27,6 +27,10 @@ Console.WriteLine($"Без пробелов по краям: [{trimmed}]");
 Console.WriteLine($"Верхний регистр: [{upper}]");
 Console.WriteLine($"Нижний регистр: [{lower}]");
 Console.WriteLine($"Замена пробелов: [{replaced}]");
+Console.WriteLine(CountWords("Я изучаю C#"));
+Console.WriteLine(CountWords("  кот  дом  "));
+Console.WriteLine(CountWords(""));
+Console.WriteLine(CountWords("   "));
 
 int CountCharacter(string text, char target)
 {
@@ -84,4 +88,11 @@ int FindCharacterIndex(string text, char target)
     }
 
     return -1;
+}
+
+int CountWords(string text)
+{
+    string[] words = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+    return words.Length;
 }
